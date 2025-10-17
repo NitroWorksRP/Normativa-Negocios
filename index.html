@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitro Works - Guía de Normativa de Negocios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #1e293b;
+            color: white;
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .hero-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .wrench-icon {
+            font-size: 3rem;
+        }
+
+        .hero-title h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+
+        .warning-box {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, #991b1b 0%, #7f1d1d 100%);
+            border: 2px solid #dc2626;
+            border-radius: 0.75rem;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        .warning-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .warning-icon {
+            font-size: 1.5rem;
+        }
+
+        .warning-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .warning-content {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #fecaca;
+        }
+
+        .warning-content strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .search-section {
+            max-width: 1200px;
+            margin: -1rem auto 0;
+            padding: 0 2rem 2rem;
+            position: relative;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            width: 18px;
+            height: 18px;
+        }
+
+        /* 💡 Este lo agregas debajo */
+        .search-container:focus-within .search-icon {
+            color: #60a5fa;
+        }
+
+        .search-input {
+            width: 100%;
+            background: #1e293b;
+            border: 1px solid #3b4252;
+            border-radius: 9999px; /* completamente redondeado */
+            padding: 0.9rem 1rem 0.9rem 3rem;
+            color: #e5e7eb;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .search-input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1rem 2rem;
+        }
+
+        .final-reminder {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+
+        .final-reminder-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-reminder-icon {
+            font-size: 1.5rem;
+        }
+
+        .final-reminder h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+
+        .final-reminder-text {
+            color: #cbd5e1;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .final-reminder-warning {
+            color: #f87171;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .final-reminder-date {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .sections {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .section {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .section:hover {
+            border-color: #475569;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .section-header:hover {
+            background: #2d3748;
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-icon {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bg-blue { background: #3b82f6; }
+        .bg-green { background: #10b981; }
+        .bg-yellow { background: #f59e0b; }
+        .bg-purple { background: #8b5cf6; }
+        .bg-orange { background: #f97316; }
+        .bg-indigo { background: #6366f1; }
+        .bg-red { background: #ef4444; }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .section-count {
+            background: #334155;
+            color: #cbd5e1;
+            font-size: 0.875rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+        }
+
+        .chevron {
+            transition: transform 0.3s;
+        }
+
+        .section.expanded .chevron {
+            transform: rotate(180deg);
+        }
+
+        .section-content {
+            display: none;
+            border-top: 1px solid #334155;
+            padding: 1.25rem;
+            background: #0f172a;
+        }
+
+        .section.expanded .section-content {
+            display: block;
+        }
+
+        .item {
+            background: #1e293b;
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .item-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 1rem;
+        }
+
+        .info-block {
+            background: #1e293b;
+            border-left: 4px solid;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-block.concept { border-left-color: #3b82f6; }
+        .info-block.game-example { border-left-color: #8b5cf6; }
+
+        .info-block-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .info-block-icon {
+            flex-shrink: 0;
+            margin-top: 0.25rem;
+        }
+
+        .info-block-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-block.concept .info-block-title { color: #93c5fd; }
+        .info-block.game-example .info-block-title { color: #c4b5fd; }
+
+        .info-block-content {
+            color: #cbd5e1;
+            line-height: 1.6;
+            white-space: pre-line;
+        }
+
+        .footer {
+            margin-top: 1rem;
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        .footer p {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 0.5rem;
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            color: #475569;
+            margin-bottom: 1rem;
+        }
+
+        .no-results-text {
+            color: #94a3b8;
+            font-size: 1.125rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .wrench-icon {
+                font-size: 2rem;
+            }
+
+            .warning-box {
+                padding: 1.25rem 1.5rem;
+            }
+
+            .search-section {
+                padding: 0 1rem 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-title">
+            <span class="wrench-icon">🔧</span>
+            <h1>Nitro Works</h1>
+        </div>
+        
+        <h2 class="hero-subtitle">Normativa Interna de Negocios</h2>
+        
+        <p class="hero-description">Lee, comprende y cumple TODAS las normas de negocios</p>
+        
+        <div class="warning-box">
+            <div class="warning-header">
+                <span class="warning-icon">⚠️</span>
+                <h3 class="warning-title">Normativa de Cumplimiento Obligatorio</h3>
+            </div>
+            <p class="warning-content">
+                Desconocer esta normativa <strong>no exime de responsabilidad.</strong> Antes de postularte o participar en el negocio, asegúrate de <strong>leer y comprender todas las reglas.</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Search Section -->
+    <div class="search-section">
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar en la normativa...">
+        </div>
+    </div>
+
+    <!-- Content Container -->
+    <div class="container">
+        <!-- Sections -->
+        <div class="sections" id="sectionsContainer"></div>
+
+        <!-- Recordatorio Final -->
+        <div class="final-reminder">
+        <div class="final-reminder-header">
+            <span class="final-reminder-icon">📄</span>
+            <h3>Recordatorio Final</h3>
+        </div>
+        <p class="final-reminder-text">
+            Esta normativa es de cumplimiento <strong>OBLIGATORIO</strong> para todos los empleados de <strong>Nitro Works</strong>.
+        </p>
+        <p class="final-reminder-warning">
+            Las sanciones por incumplimiento son progresivas y pueden llegar hasta el despido.
+        </p>
+        <p class="final-reminder-date">Última actualización: Octubre 2025</p>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                id: 'types',
+                title: 'Tipos de Negocios',
+                icon: '🪀',
+                color: 'bg-blue',
+                items: [
+                    {
+                        title: 'Tipos de Negocios Disponibles',
+                        concept: 'Existen tres tipos principales de negocios: Badulaques, Mecánicos y Locales de ocio (discotecas y restaurantes). Cada uno tiene diferentes responsabilidades y privilegios.',
+                        gameExample: '✅ Consulta los negocios disponibles en el canal 【🪀】negocios del Discord general.\n✅ Cada negocio tiene la capacidad de generar rol para el dueño, trabajadores y todos los usuarios del servidor.\n✅ La administración anima a usuarios comprometidos a adquirir negocios.\n\n💡 Todos los negocios tienen la responsabilidad de crear rol activo para la comunidad.'
+                    }
+                ]
+            },
+            {
+                id: 'organization',
+                title: 'Organización Interna',
+                icon: '👥',
+                color: 'bg-green',
+                items: [
+                    {
+                        title: 'Estructura de Jefatura',
+                        concept: 'Todo negocio tiene un límite de 3 personas en la jefatura: 1 jefe/dueño y 2 subjefes máximo.',
+                        gameExample: '✅ 1 jefe/dueño (el propietario del local)\n✅ Hasta 2 subjefes\n❌ No puedes dar el local a otro usuario, el dueño siempre debe ser el jefe\n❌ No puedes tener más de 3 personas en jefatura'
+                    },
+                    {
+                        title: 'Registro de Empleados',
+                        concept: 'El jefe debe tener fotografías de los DNI de todos sus empleados con el rol pertinente.',
+                        gameExample: '✅ Guarda fotos de los DNI de todos tus empleados\n✅ Estos DNI solo pueden usarse para temas laborales y legales\n✅ Puedes compartirlos con policía si el rol lo requiere\n❌ No uses los DNI de empleados para actividades ilegales\n\n⚠️ Se necesita autorización de administración para usos especiales'
+                    },
+                    {
+                        title: 'Uso de Vehículos de Empresa',
+                        concept: 'Los vehículos de empresa no pueden usarse para fines personales, excepto jefatura con justificación.',
+                        gameExample: '❌ Usar el coche de la empresa para ir a tu casa o de fiesta\n❌ Prestar vehículos de empresa a amigos\n✅ La jefatura puede usar vehículos brevemente si el rol lo justifica\n✅ Usar vehículos solo durante el horario de trabajo'
+                    },
+                    {
+                        title: 'Precios y Productos',
+                        concept: 'Los precios deben cumplir los mínimos establecidos por administración y solo puedes vender productos del armario.',
+                        gameExample: '✅ Administración te entregará una lista de precios mínimos\n✅ Solo vende productos del armario del local\n❌ No vendas productos inexistentes\n❌ No bajes los precios por debajo del mínimo establecido\n\n📦 Debes pagar la factura al retirar productos del armario (sin excepción)'
+                    },
+                    {
+                        title: 'Convenios',
+                        concept: 'Cada negocio puede tener máximo dos convenios, acordados completamente IC.',
+                        gameExample: '✅ Máximo 2 convenios por negocio\n✅ Todo convenio debe negociarse completamente IC\n✅ Los acuerdos deben tener sentido para tu tipo de negocio\n\nEjemplos:\n• Restaurante con granja para suministro de alimentos\n• Mecánico con desguace para piezas\n• Discoteca con empresa de seguridad'
+                    }
+                ]
+            },
+            {
+                id: 'hours',
+                title: 'Horas Mínimas y Eventos',
+                icon: '🕐',
+                color: 'bg-yellow',
+                items: [
+                    {
+                        title: 'Horas Mínimas de Apertura',
+                        concept: 'Cada tipo de negocio tiene un mínimo de horas semanales que debe cumplir.',
+                        gameExample: '📊 HORAS MÍNIMAS SEMANALES:\n\n🍽️ Restauración: 12 horas (mínimo 2 días distintos)\n🪀 Badulaques: 12 horas (mínimo 4 días distintos)\n🎉 Ocio (discotecas): 12 horas (mínimo 2 días distintos)\n🔧 Mecánicos: 15 horas (mínimo 4 días distintos)\n🚗 Compraventas: 15 horas (mínimo 4 días distintos)\n\n👔 La jefatura debe trabajar mínimo 5 horas semanales (entre todos)'
+                    },
+                    {
+                        title: 'Sistema de Fichaje',
+                        concept: 'Todos los trabajadores deben fichar en el Discord del negocio al abrir, siguiendo la plantilla oficial.',
+                        gameExample: '✅ Ficha en el canal correspondiente del Discord del negocio\n✅ Usa la plantilla oficial proporcionada\n❌ No está permitido usar bots de fichaje\n❌ No abras sin fichar\n\n📝 Ejemplo de fichaje:\n"[Nombre] - [Cargo] - [Hora inicio] - [Hora fin]"'
+                    },
+                    {
+                        title: 'Eventos Mensuales',
+                        concept: 'Todo negocio debe realizar un evento mensual aprobado por administración.',
+                        gameExample: '✅ Un evento obligatorio cada mes\n✅ Debe ser aprobado por administración previamente\n✅ Requiere texto promocional e imagen\n✅ Informa a todos los usuarios del servidor\n\nEjemplos:\n• Restaurante: Noche de cata de vinos\n• Mecánico: Día de revisiones gratuitas\n• Discoteca: Fiesta temática\n• Badulaques: Rebajas de temporada'
+                    },
+                    {
+                        title: 'Bancarrota y Desmantelación',
+                        concept: 'Si el local se queda sin dinero en el banco, queda en bancarrota y es desmantelado.',
+                        gameExample: '❌ Sin dinero en banco = Bancarrota automática\n❌ Bancarrota = Desmantelación del local\n\n✅ Al desmantelar, la jefatura puede quedarse el dinero del banco (salvo casos conflictivos)\n\n💀 Si el jefe sufre CK:\n• Primer CK: Puede quedarse el local con nuevo personaje\n• Segundo CK: El local es desmantelado definitivamente'
+                    }
+                ]
+            },
+            {
+                id: 'employees',
+                title: 'Normativa de Empleados',
+                icon: '👥',
+                color: 'bg-purple',
+                items: [
+                    {
+                        title: 'Código de Vestimenta',
+                        concept: 'Los jefes deben controlar que los empleados cumplan el código de vestimenta por IDP.',
+                        gameExample: '✅ Establece un código de vestimenta apropiado\n✅ Mecánico: mono de trabajo, ropa práctica\n✅ Restaurante: uniforme elegante\n✅ Discoteca: ropa acorde al ambiente\n\n❌ Empleados vestidos inapropiadamente\n❌ Ignorar el código de vestimenta establecido'
+                    },
+                    {
+                        title: 'Estar de Servicio',
+                        concept: 'Todo trabajador de servicio debe estar trabajando activamente, localizable y haber fichado.',
+                        gameExample: '✅ Estar trabajando activamente\n✅ Estar localizable por voz (radio IC o OOC)\n✅ Haber fichado en el Discord del negocio\n✅ Permanecer en la zona de trabajo\n\n❌ Fichar y no trabajar (sanción individual o al local)\n❌ Estar de servicio sin estar localizable\n\n📋 Excepciones:\n• Eventos del negocio\n• Convenios activos\n• Reportes administrativos'
+                    },
+                    {
+                        title: 'Prohibiciones durante el Servicio',
+                        concept: 'Ningún empleado puede realizar actos ilícitos ni estar armado mientras está de servicio.',
+                        gameExample: '❌ Iniciar robos o actividades ilegales de servicio\n❌ Estar armado durante el trabajo\n❌ Participar en tiroteos\n❌ Involucrarse en conflictos criminales\n\n✅ Excepciones para estar armado:\n• Personal de seguridad\n• Jefatura (con justificación)\n\n⚠️ Si participas en ilícitos de servicio, serás sancionado gravemente'
+                    }
+                ]
+            },
+            {
+                id: 'opening',
+                title: 'Apertura del Negocio',
+                icon: '🪀',
+                color: 'bg-orange',
+                items: [
+                    {
+                        title: 'Requisitos para Abrir',
+                        concept: 'Para abrir un negocio se necesitan  20 personas conectadas en el servidor.',
+                        gameExample: '👥 TRABAJADORES NECESARIOS:\n✅ Locales de ocio: mínimo 2 trabajadores\n✅ Mecánicos: mínimo 1 trabajador\n✅ Badulaques: mínimo 1 trabajador\n✅ Restauración: mínimo 1 trabajador\n\n🌐 JUGADORES EN SERVIDOR:\n❌ No puedes abrir si hay menos de 20 jugadores conectados\n✅ Debe haber 20+ jugadores en todo momento mientras estés abierto'
+                    },
+                    {
+                        title: 'Tiempo Mínimo y Anuncios',
+                        concept: 'El negocio debe estar abierto mínimo 30 minutos y los anuncios tienen restricciones.',
+                        gameExample: '⏱️ TIEMPO DE APERTURA:\n✅ Mínimo 30 minutos por apertura\n❌ No abras solo 10-15 minutos\n\n📣 ANUNCIOS (/news):\n✅ Un anuncio cada 10 minutos máximo\n❌ No hagas spam de anuncios\n❌ No anuncies si acabas de abrir hace 5 minutos\n\nEjemplo:\n"/news El Mecánico García está abierto. Reparaciones y tuneos disponibles. Ven al centro."'
+                    }
+                ]
+            },
+            {
+                id: 'discord',
+                title: 'Gestión de Discord',
+                icon: '📄',
+                color: 'bg-indigo',
+                items: [
+                    {
+                        title: 'Discord del Negocio',
+                        concept: 'Cada negocio tiene un Discord oficial entregado por administración que debe usarse correctamente.',
+                        gameExample: '✅ Administración entrega el Discord del negocio\n✅ La jefatura puede modificarlo con moderación\n✅ Usa las plantillas oficiales proporcionadas\n\n📋 PLANTILLAS OBLIGATORIAS:\n• Fichajes\n• Currículums\n• Registro de empleados\n• Retiros de dinero\n\n❌ No elimines canales importantes\n❌ No cambies las plantillas oficiales'
+                    },
+                    {
+                        title: 'Notificación de Retiros',
+                        concept: 'Cada retiro de dinero del negocio debe notificarse en el Discord de negocios.',
+                        gameExample: '✅ Notifica en el canal correspondiente del Discord de negocios\n✅ Indica: cantidad, motivo, quién lo retiró\n\nEjemplo:\n"Retiro: $50,000\nMotivo: Pago de sueldos\nAutorizado por: [Nombre del Jefe]\nFecha: [DD/MM/AAAA]"\n\n❌ No retires dinero sin notificar\n❌ No justifiques retiros con motivos vagos'
+                    },
+                    {
+                        title: 'Plantilla de Trabajadores',
+                        concept: 'La jefatura debe mantener actualizada la plantilla de trabajadores en el documento de administración.',
+                        gameExample: '✅ Documento entregado por administración\n✅ Mantener actualizado:\n  • Nombre completo\n  • Cargo\n  • Fecha de contratación\n  • Horarios\n  • Contacto\n\n❌ No tener la plantilla actualizada\n❌ Olvidar añadir nuevos empleados'
+                    }
+                ]
+            },
+            {
+                id: 'sanctions',
+                title: 'Sistema de Sanciones',
+                icon: '⚠️',
+                color: 'bg-red',
+                items: [
+                    {
+                        title: 'Tipos de Sanciones',
+                        concept: 'El incumplimiento de normas conlleva warns leves o graves según la gravedad de la infracción.',
+                        gameExample: '⚠️ WARN LEVE:\n• Infracciones menores\n• Caducan tras 15 días sin sanciones\n• 3 warns leves = 1 warn grave\n\n🚨 WARN GRAVE:\n• Infracciones serias\n• Caducan tras 30 días sin sanciones\n• 3 warns graves = Desmantelación\n\nEjemplos de infracciones:\n❌ LEVES: No fichar, código de vestimenta, horarios incompletos\n❌ GRAVES: Empleados armados, actos ilegales de servicio, no cumplir horas mínimas'
+                    },
+                    {
+                        title: 'Desmantelación del Negocio',
+                        concept: 'Acumular tres warns graves resulta en la desmantelación permanente del local.',
+                        gameExample: '💀 CAUSAS DE DESMANTELACIÓN:\n\n✅ 3 warns graves acumulados\n✅ Bancarrota (sin dinero en banco)\n✅ Segundo CK del jefe/dueño\n✅ Infracciones muy graves\n\n⚠️ Al desmantelar:\n• Se pierde el local permanentemente\n• La jefatura puede retirar el dinero del banco (casos normales)\n• Se pueden perder privilegios para futuros negocios\n\n💡 Evita sanciones cumpliendo todas las normas rigurosamente'
+                    }
+                ]
+            }
+        ];
+
+        function renderSections(filteredSections) {
+            const container = document.getElementById('sectionsContainer');
+            
+            if (filteredSections.length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">🚫</div>
+                        <p class="no-results-text">No se encontraron resultados</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filteredSections.map(section => `
+                <div class="section" data-section-id="${section.id}">
+                    <div class="section-header" onclick="toggleSection('${section.id}')">
+                        <div class="section-header-left">
+                            <div class="section-icon ${section.color}">
+                                <span style="font-size: 1.5rem">${section.icon}</span>
+                            </div>
+                            <h2 class="section-title">${section.title}</h2>
+                            <span class="section-count">${section.items.length}</span>
+                        </div>
+                        <svg class="chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="section-content">
+                        ${section.items.map(item => `
+                            <div class="item">
+                                <h3 class="item-title">${item.title}</h3>
+                                ${item.concept ? `
+                                    <div class="info-block concept">
+                                        <p class="info-block-content">${item.concept}</p>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSection(sectionId) {
+            const section = document.querySelector(`[data-section-id="${sectionId}"]`);
+            section.classList.toggle('expanded');
+        }
+
+        function filterSections(searchTerm) {
+            const term = searchTerm.toLowerCase();
+            
+            if (!term) {
+                renderSections(sections);
+                return;
+            }
+
+            const filtered = sections.map(section => ({
+                ...section,
+                items: section.items.filter(item =>
+                    item.title.toLowerCase().includes(term) ||
+                    (item.concept && item.concept.toLowerCase().includes(term)) ||
+                    (item.gameExample && item.gameExample.toLowerCase().includes(term))
+                )
+            })).filter(section => section.items.length > 0);
+
+            renderSections(filtered);
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            filterSections(e.target.value);
+        });
+
+        // Initial render
+        renderSections(sections);
+    </script>
+</body>
